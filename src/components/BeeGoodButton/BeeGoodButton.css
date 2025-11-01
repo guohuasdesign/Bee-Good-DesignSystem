@@ -1,0 +1,133 @@
+:root {
+  /* BeeGood Figma Design System Colors */
+  --bee-darkblue-primary: #0b3c49; /* Brand primary dark blue */
+  --bee-darkblue-darker: #092c4c;
+  --bee-yellow-primary: #fed944; /* Brand primary yellow */
+  --bee-yellow-secondary: #ffb71a; /* Brand secondary orange */
+  --bee-cream-light: #ffeef2; /* Light pink/cream background */
+  --bee-cream-white: #fffcf9; /* Off-white cream */
+
+  /* Text Colors */
+  --bee-text-primary: #0b3c49; /* Dark blue for main text */
+  --bee-text-secondary: #073643; /* Slightly darker for headings */
+  --bee-text-light: #6b6b6b; /* Gray for secondary text */
+  --bee-text-white: #ffffff;
+
+  /* Background Colors */
+  --bee-bg-primary: #ffffff;
+  --bee-bg-light: #f2f2f2;
+  --bee-bg-disabled: #ebe8e8;
+
+  /* Typography */
+  --bee-font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --bee-font-weight-medium: 500;
+  --bee-font-weight-semibold: 600;
+  --bee-font-weight-bold: 700;
+
+  /* Spacing & Sizing */
+  --bee-border-radius: 12px; /* More rounded like BeeGood design */
+  --bee-button-height: 44px;
+  --bee-button-padding: 0 24px;
+
+  /* Shadows */
+  --bee-shadow-sm: 0 1px 3px rgba(11, 60, 73, 0.1),
+    0 1px 2px rgba(11, 60, 73, 0.06);
+  --bee-shadow-hover: 0 4px 12px rgba(254, 217, 68, 0.3),
+    0 2px 6px rgba(254, 217, 68, 0.15);
+}
+
+.bee-btn {
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--bee-button-height);
+  padding: var(--bee-button-padding);
+  min-width: 120px;
+
+  /* Typography */
+  font-family: var(--bee-font-family);
+  font-size: 16px;
+  font-weight: var(--bee-font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+
+  /* Appearance */
+  border: 2px solid transparent;
+  border-radius: var(--bee-border-radius);
+  background: none;
+  cursor: pointer;
+
+  /* Animation */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Focus state */
+  outline: none;
+  position: relative;
+}
+
+.bee-btn:focus-visible {
+  outline: 2px solid var(--bee-primary);
+  outline-offset: 2px;
+}
+
+.bee-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Filled Button - Primary CTA (Figma: state=Default, Style=Filled) */
+.bee-btn--filled {
+  background-color: var(--bee-yellow-primary);
+  color: var(--bee-darkblue-primary);
+  border-color: var(--bee-yellow-primary);
+  box-shadow: var(--bee-shadow-sm);
+}
+
+.bee-btn--filled:hover:not(:disabled) {
+  background-color: var(--bee-yellow-secondary);
+  border-color: var(--bee-yellow-secondary);
+  box-shadow: var(--bee-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.bee-btn--filled:active {
+  background-color: var(--bee-darkblue-primary);
+  color: var(--bee-cream-light);
+  border-color: var(--bee-darkblue-primary);
+  transform: translateY(0);
+  box-shadow: var(--bee-shadow-sm);
+}
+
+/* Outline Button - Secondary (Figma: state=Default, Style=Outline) */
+.bee-btn--outline {
+  background-color: var(--bee-cream-white);
+  color: var(--bee-darkblue-primary);
+  border-color: var(--bee-darkblue-primary);
+}
+
+.bee-btn--outline:hover:not(:disabled) {
+  background-color: var(--bee-bg-disabled);
+  color: var(--bee-darkblue-primary);
+  border-color: var(--bee-darkblue-primary);
+}
+
+.bee-btn--outline:active {
+  color: var(--bee-yellow-primary);
+  background-color: var(--bee-cream-white);
+  border-color: var(--bee-darkblue-primary);
+}
+
+/* Text Only Button (Figma: state=Default, Style=Text only) */
+.bee-btn--text-only {
+  background-color: transparent;
+  color: var(--bee-darkblue-primary);
+  border-color: transparent;
+}
+
+.bee-btn--text-only:hover:not(:disabled) {
+  background-color: rgba(11, 60, 73, 0.05);
+  color: var(--bee-darkblue-primary);
+}

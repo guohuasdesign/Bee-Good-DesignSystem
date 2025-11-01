@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { BeeGoodButton } from './BeeGoodButton';
+
+const meta: Meta<typeof BeeGoodButton> = {
+  title: 'BeeGood/Button',
+  component: BeeGoodButton,
+  tags: ['autodocs'],
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/iOTZR0s5XkQAlWMs3qddoT/BeeGood-ECommerce-UI-Project_Hua?node-id=3274-1532&m=dev', // Figma link
+    },
+  },
+};
+export default meta;
+
+type Story = StoryObj<typeof BeeGoodButton>;
+
+export const Primary: Story = {
+  args: { children: 'Add to cart', variant: 'primary' },
+};
